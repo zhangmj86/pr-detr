@@ -1,0 +1,14 @@
+# dataset
+/data/
+/dataset/
+
+# output files
+/output/
+output/
+
+# cache files
+*__pycache__*
+
+/detectron2
+/.venv/
+*.DS_Store*

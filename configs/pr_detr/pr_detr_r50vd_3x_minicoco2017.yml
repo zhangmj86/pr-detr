@@ -1,0 +1,36 @@
+__include__: [
+  '../dataset/minicoco_detection.yml',
+  '../runtime.yml',
+  './include/coco2017_dataloader.yml',
+  './include/optimizer.yml',
+  './include/sparse_rtdetr_r50vd_encoder_decoder.yml',
+]
+
+output_dir: ./output/pr_detr_r50vd_3x_minicoco2017
+max_checkpoint_num: 2
+
+epoches: 36
+finetune_epoches: 36
+
+budget_atten: 0.7
+budget_mlp: 0.7
+budget_conv: 0.7
+
+min_gates_ratio: 0.1
+
+SearchingDistillationLoss:
+  attn_w: 0.0001
+  mlp_w: 0.0001
+  conv_w: 0.0001
+
+SparseRTDETREncoder:
+  spatial_reduce_ratio_list: [2,]
+  linear_sr_atten: true
+  linear_sr_minval: 5
+  input_proj_prune: false
+
+SparseRTDETRDecoder:
+  # spatial_reduce_ratio_list: [6, 4, 4, 2, 2, 1]
+  spatial_reduce_ratio_list: [8, 6, 6, 4, 2, 1]
+  linear_sr_atten: true
+  linear_sr_minval: 5

@@ -1,0 +1,45 @@
+task: detection
+
+num_classes: 2 # 0类被用来当背景类，1类才是飞机的类别
+remap_mscoco_category: False
+
+train_dataloader: 
+  type: DataLoader
+  dataset: 
+    type: CocoDetection
+    img_folder: data/SAITD_COCO/1/images
+    ann_file: data/SAITD_COCO/1/annotations/trainval.json
+    transforms:
+      type: Compose
+      ops: 
+        - {type: Resize, size: [640, 640]}
+        - {type: ToImageTensor}
+        - {type: ConvertDtype}
+        - {type: SanitizeBoundingBox, min_size: 1}
+        - {type: ConvertBox, out_fmt: 'cxcywh', normalize: True}
+  shuffle: True
+  batch_size: 16
+  num_workers: 0
+  collate_fn: default_collate_fn
+  drop_last: True
+
+
+val_dataloader:
+  type: DataLoader
+  dataset: 
+    type: CocoDetection
+    img_folder: data/SAITD_COCO/1/images
+    ann_file: data/SAITD_COCO/1/annotations/test.json
+    transforms:
+      type: Compose
+      ops: 
+        # - {type: Resize, size: 639, max_size: 640}
+        # - {type: PadToSize, spatial_size: 640}
+        - {type: Resize, size: [640, 640]}
+        - {type: ToImageTensor}
+        - {type: ConvertDtype}
+  shuffle: False
+  batch_size: 16
+  num_workers: 0
+  drop_last: False
+  collate_fn: default_collate_fn
